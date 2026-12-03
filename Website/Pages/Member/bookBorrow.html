@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My borrowed books · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="bookBorrow" class="member">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>My borrowed books</h1>
+      <p>Your current and past loans, with due dates.</p>
+    </div>
+
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div id="overdue-banner" class="alert alert-error" role="status" hidden></div>
+
+    <div class="tabs" role="tablist" aria-label="Filter loans">
+      <button type="button" class="tab" role="tab" data-filter="all" aria-selected="true">All</button>
+      <button type="button" class="tab" role="tab" data-filter="borrowed" aria-selected="false">Borrowed</button>
+      <button type="button" class="tab" role="tab" data-filter="overdue" aria-selected="false">Overdue</button>
+      <button type="button" class="tab" role="tab" data-filter="returned" aria-selected="false">Returned</button>
+    </div>
+
+    <div id="loans-state"></div>
+    <div class="table-wrap" id="loans-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Book</th><th>Borrowed</th><th>Due date</th><th>Status</th></tr></thead>
+        <tbody id="loans-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/member.js"></script>
+</body>
+</html>

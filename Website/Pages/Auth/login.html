@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Log in · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="login">
+
+  <div class="auth-shell">
+    <aside class="auth-side">
+      <a class="brand" href="../../index.html">
+        <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="9" height="19" rx="1.5" fill="#f3e4c6"/><rect x="13.5" y="4" width="9" height="22" rx="1.5" fill="#d3d4c3"/><path d="M24 4h5v17l-2.5-2.2L24 21z" fill="#8b5e3c"/></svg>
+        <span>Bookle</span>
+      </a>
+      <h2>Welcome back to the library.</h2>
+      <p>Search the catalog, check your due dates, and keep every record in order.</p>
+      <div class="shelf" aria-hidden="true">
+        <i style="--h:110px;--c:#f3e4c6"></i>
+        <i style="--h:150px;--c:#d3d4c3;--w:32px"></i>
+        <i style="--h:96px;--c:#8b5e3c"></i>
+        <i style="--h:132px;--c:#5f86a8;--w:24px"></i>
+        <i class="lean" style="--h:120px;--c:#f3e4c6;--w:30px"></i>
+        <i style="--h:100px;--c:#1b4468;--w:34px"></i>
+      </div>
+    </aside>
+
+    <main class="auth-main">
+      <div class="auth-card">
+        <div class="auth-mobile-brand">
+          <a class="brand" href="../../index.html">
+            <img class="logo" src="Assets/BOOKLE.png" alt="">
+            <!-- <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="9" height="19" rx="1.5" fill="#0d2b45"/><rect x="13.5" y="4" width="9" height="22" rx="1.5" fill="#8b9aa8"/><path d="M24 4h5v17l-2.5-2.2L24 21z" fill="#8b5e3c"/></svg> -->
+            <span>Bookle</span>
+          </a>
+        </div>
+
+        <h1>Log in</h1>
+        <p class="muted">Use the email and password of your Bookle account.</p>
+
+        <div id="alerts" role="region" aria-label="Messages"></div>
+
+        <form id="login-form" class="card" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="username" required>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+              <input id="password" name="password" type="password" autocomplete="current-password" required>
+              <button type="button" data-toggle-password="password" aria-label="Show password">Show</button>
+            </div>
+          </div>
+          <button class="btn btn-primary btn-block" type="submit" id="login-btn">Log in</button>
+        </form>
+
+        <p class="auth-switch">New member? <a href="register.html">Create an account</a></p>
+
+        <details class="server-box">
+          <summary>Server address</summary>
+          <p class="help">The website sends requests to this address. Change it only if the Bookle API runs somewhere else.</p>
+          <div class="input-group">
+            <input id="api-base" type="url" aria-label="Server address">
+            <button type="button" class="btn btn-ghost btn-sm" id="api-base-save">Save</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="api-base-reset">Reset</button>
+          </div>
+        </details>
+      </div>
+    </main>
+  </div>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/auth.js"></script>
+</body>
+</html>

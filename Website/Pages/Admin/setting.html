@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Settings · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="setting" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Settings</h1>
+      <p>Your session and the connection to the Bookle server.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head"><h2>Your session</h2></div>
+        <dl class="detail-list">
+          <dt>Name</dt><dd id="s-name"></dd>
+          <dt>Email</dt><dd id="s-email"></dd>
+          <dt>Role</dt><dd id="s-role"></dd>
+          <dt>Auto log out after</dt><dd id="s-timeout"></dd>
+        </dl>
+        <p class="help">You are logged out after this much time without activity.</p>
+      </section>
+
+      <section class="card">
+        <div class="card-head"><h2>Server address</h2></div>
+        <div class="field">
+          <label for="api-base">Bookle API address</label>
+          <input id="api-base" type="url">
+          <p class="help">Where this website sends its requests. Change it only if the API runs somewhere else.</p>
+        </div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" id="api-base-save">Save</button>
+          <button type="button" class="btn btn-secondary" id="api-test">Test connection</button>
+          <button type="button" class="btn btn-ghost" id="api-base-reset">Reset</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="card">
+      <div class="card-head"><h2>Library rules</h2></div>
+      <div class="note-box"><p>The loan period and borrowing limit are set in the server's configuration, not on this website. Ask the back-end team to change them.</p></div>
+    </section>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/admin.js"></script>
+</body>
+</html>

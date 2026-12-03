@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Overdue books · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="overdue" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Overdue books</h1>
+      <p>Loans past their due date, longest overdue first. <span id="overdue-count"></span></p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div id="overdue-state"></div>
+    <div class="table-wrap" id="overdue-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due date</th><th>Returned</th><th>Status</th><th>Action</th></tr></thead>
+        <tbody id="overdue-body"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Members · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="members" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Members</h1>
+      <p>View member accounts, correct their details, or remove them.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div id="admin-note" class="alert alert-info" hidden>Only librarians can edit member details. You can still delete accounts.</div>
+
+    <div class="filter-row">
+      <div class="field field-grow">
+        <label for="member-search">Search members</label>
+        <input id="member-search" type="search" placeholder="Name or email" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="member-status">Account status</label>
+        <select id="member-status"><option value="">All</option><option value="active">Active</option><option value="inactive">Inactive</option></select>
+      </div>
+    </div>
+    <p id="members-count" class="muted" aria-live="polite"></p>
+
+    <div id="members-state"></div>
+    <div class="table-wrap" id="members-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Name</th><th>Email</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
+        <tbody id="members-body"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="members-pager"></div>
+
+    <dialog class="modal" id="member-dialog" aria-labelledby="member-dialog-title">
+      <form id="member-form" class="modal-body" novalidate>
+        <h2 id="member-dialog-title">Edit member</h2>
+        <div id="member-alerts" role="region" aria-label="Messages"></div>
+        <input type="hidden" id="member_id">
+        <div class="field">
+          <label for="m-fName">Full name <span class="req">*</span></label>
+          <input id="m-fName" type="text" required>
+        </div>
+        <div class="field">
+          <label for="m-email">Email <span class="req">*</span></label>
+          <input id="m-email" type="email" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="member-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="member-save-btn">Save changes</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>
