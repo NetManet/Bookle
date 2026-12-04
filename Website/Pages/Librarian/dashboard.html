@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dashboard · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="dashboard" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Dashboard</h1>
+      <p>Where the library stands today.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div id="dash-state"></div>
+
+    <div id="dash-body" hidden>
+      <div class="stat-grid" id="stats"></div>
+      <div class="quick-links">
+        <a class="btn btn-primary" href="loans.html">Issue a book</a>
+        <a class="btn btn-secondary" href="books.html">Manage books</a>
+        <a class="btn btn-secondary" href="members.html">Manage members</a>
+        <a class="btn btn-secondary" href="analytics.html">View analytics</a>
+      </div>
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-head"><h2>Recent transactions</h2><a href="loans.html">See all</a></div>
+          <ul class="mini-list" id="recent"></ul>
+        </section>
+        <section class="card">
+          <div class="card-head"><h2>Most overdue</h2><a href="overdue.html">See all</a></div>
+          <ul class="mini-list" id="overdue-list"></ul>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>

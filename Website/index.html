@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bookle, library management system</title>
+  <link rel="stylesheet" href="Assets/style.css">
+</head>
+<body data-page="index">
+
+  <header class="hero">
+    <div class="hero-inner">
+      <div class="hero-top">
+        <span class="brand">
+          <img class="logo" src="Assets/BOOKLE.png" alt="">
+          <!-- <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="7" width="9" height="19" rx="1.5" fill="#f3e4c6"/><rect x="13.5" y="4" width="9" height="22" rx="1.5" fill="#d3d4c3"/><path d="M24 4h5v17l-2.5-2.2L24 21z" fill="#8b5e3c"/></svg> -->
+          <span>Bookle</span>
+        </span>
+        <a class="btn btn-sm btn-on-dark" href="Pages/Auth/login.html">Log in</a>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Find the book. Know when it's due.</h1>
+        <p>Bookle replaces the paper logbook. Members search the catalog and check their borrowed books. Librarians and administrators run the library from one screen.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="Pages/Auth/register.html">Create a member account</a>
+          <a class="btn btn-on-dark" href="Pages/Auth/login.html">Log in</a>
+        </div>
+      </div>
+
+      <div class="shelf" aria-hidden="true">
+        <i style="--h:150px;--c:#f3e4c6"></i>
+        <i style="--h:196px;--c:#d3d4c3;--w:34px"></i>
+        <i style="--h:132px;--c:#8b5e3c"></i>
+        <i style="--h:174px;--c:#5f86a8;--w:24px"></i>
+        <i style="--h:158px;--c:#f3e4c6;--w:30px"></i>
+        <i class="lean" style="--h:166px;--c:#d3d4c3"></i>
+        <i style="--h:120px;--c:#1b4468;--w:36px"></i>
+        <i style="--h:184px;--c:#8b5e3c;--w:22px"></i>
+        <i style="--h:142px;--c:#f3e4c6"></i>
+        
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="feature-grid">
+      <section class="card feature">
+        <h2>For members</h2>
+        <p>Register, search by title, author or keyword, filter by category, year or availability, and watch your due dates.</p>
+      </section>
+      <section class="card feature">
+        <h2>For librarians</h2>
+        <p>Manage books and members, issue and return books, follow overdue loans, and read the library's statistics.</p>
+      </section>
+      <section class="card feature">
+        <h2>For administrators</h2>
+        <p>Create librarian and administrator accounts, change roles, and review the activity log.</p>
+      </section>
+    </div>
+  </main>
+
+
+
+  <script src="Assets/Javascript/common.js"></script>
+  <script src="Assets/Javascript/auth.js"></script>
+</body>
+</html>

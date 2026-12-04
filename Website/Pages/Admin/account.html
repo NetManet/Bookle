@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Accounts · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="account" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Accounts</h1>
+      <p>Create librarian and administrator accounts, change roles, reset passwords, and deactivate accounts.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <section class="card">
+      <div class="card-head"><h2>Create an account</h2></div>
+      <form id="user-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="u-fName">Full name <span class="req">*</span></label>
+            <input id="u-fName" type="text" autocomplete="off" required>
+          </div>
+          <div class="field">
+            <label for="u-email">Email <span class="req">*</span></label>
+            <input id="u-email" type="email" autocomplete="off" required>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="u-password">Temporary password <span class="req">*</span></label>
+            <input id="u-password" type="password" autocomplete="new-password" minlength="8" required>
+            <p class="help">At least 8 characters. Share it with the person privately.</p>
+          </div>
+          <div class="field">
+            <label for="u-role">Role <span class="req">*</span></label>
+            <select id="u-role"><option>Librarian</option><option>Admin</option></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="create-user-btn">Create account</button>
+      </form>
+    </section>
+
+    <h2>All accounts</h2>
+    <div class="filter-row">
+      <div class="field field-grow">
+        <label for="user-search">Search accounts</label>
+        <input id="user-search" type="search" placeholder="Name or email" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="role-filter">Role</label>
+        <select id="role-filter"><option value="">All roles</option><option>Member</option><option>Librarian</option><option>Admin</option></select>
+      </div>
+    </div>
+    <p id="users-count" class="muted" aria-live="polite"></p>
+    <div id="users-state"></div>
+    <div class="table-wrap" id="users-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Name</th><th>Email</th><th>Role</th><th>Status</th><th>Registered</th><th>Actions</th></tr></thead>
+        <tbody id="users-body"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="users-pager"></div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/admin.js"></script>
+</body>
+</html>

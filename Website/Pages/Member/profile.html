@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Profile · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="profile" class="member">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <div class="profile-head">
+      <span class="avatar" id="profile-initial" aria-hidden="true"></span>
+      <div>
+        <h1 id="profile-name-head"></h1>
+        <p class="muted">Your account details. To change them, ask a librarian.</p>
+      </div>
+    </div>
+
+    <section class="card">
+      <dl class="detail-list">
+        <dt>Name</dt><dd id="p-name"></dd>
+        <dt>Email</dt><dd id="p-email"></dd>
+        <dt>Account status</dt><dd id="p-status"></dd>
+        <dt>Role</dt><dd id="p-role"></dd>
+        <dt id="p-since-row-label">Member since</dt><dd id="p-since"></dd>
+      </dl>
+    </section>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/member.js"></script>
+</body>
+</html>

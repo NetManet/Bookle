@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Search books · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="search" class="member">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Search books</h1>
+      <p>Type a title, author or keyword. Narrow the results by category, year or availability.</p>
+    </div>
+
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <form id="search-form" class="card" role="search">
+      <div class="filter-row">
+        <div class="field field-grow">
+          <label for="q">Title, author or keyword</label>
+          <input id="q" name="q" type="search" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="category">Category</label>
+          <select id="category" name="category"><option value="">All categories</option></select>
+        </div>
+        <div class="field">
+          <label for="year">Year published</label>
+          <input id="year" name="year" type="number" inputmode="numeric" min="1000" max="2100" placeholder="For example 2019">
+        </div>
+      </div>
+      <div class="filter-row">
+        <label class="check"><input id="available" name="available" type="checkbox"> Show only available books</label>
+        <button type="button" class="btn btn-ghost btn-sm" id="clear-filters">Clear filters</button>
+      </div>
+    </form>
+
+    <p id="result-count" class="muted" aria-live="polite"></p>
+    <section id="results" aria-label="Search results"></section>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/member.js"></script>
+</body>
+</html>

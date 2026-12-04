@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Activity log · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="activity" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Activity log</h1>
+        <p>Who did what in the system, newest first.</p>
+      </div>
+      <button type="button" class="btn btn-secondary" id="log-refresh">Refresh</button>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div class="filter-row">
+      <div class="field field-grow">
+        <label for="log-search">Search the log</label>
+        <input id="log-search" type="search" placeholder="User or action" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="log-type">Action</label>
+        <select id="log-type"><option value="">All actions</option></select>
+      </div>
+    </div>
+    <p id="logs-count" class="muted" aria-live="polite"></p>
+    <div id="logs-state"></div>
+    <div class="table-wrap" id="logs-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>When</th><th>User</th><th>Action</th></tr></thead>
+        <tbody id="logs-body"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="logs-pager"></div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Analytics · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="analytics" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Analytics</h1>
+      <p>What members borrow and how often.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <section class="card">
+      <div class="card-head"><h2>Borrowings over time</h2></div>
+      <div class="tabs" role="tablist" aria-label="Period">
+        <button type="button" class="tab" role="tab" data-period="daily" aria-selected="true">Daily</button>
+        <button type="button" class="tab" role="tab" data-period="monthly" aria-selected="false">Monthly</button>
+        <button type="button" class="tab" role="tab" data-period="yearly" aria-selected="false">Yearly</button>
+      </div>
+      <div id="stats-chart"></div>
+    </section>
+
+    <div class="grid-2">
+      <section class="card">
+        <div class="card-head"><h2>Most borrowed books</h2></div>
+        <div id="most-borrowed"><div class="loading">Loading…</div></div>
+      </section>
+      <section class="card">
+        <div class="card-head"><h2>Most active members</h2></div>
+        <div id="active-members"><div class="loading">Loading…</div></div>
+      </section>
+    </div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transactions · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="loans" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Transactions</h1>
+      <p>Issue books to members, record returns, and review every loan.</p>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+    <div id="admin-note" class="alert alert-info" hidden>You can review transactions here. Issuing and returning books is done by librarians.</div>
+
+    <section class="card" id="issue-section" hidden>
+      <div class="card-head"><h2>Issue a book</h2></div>
+      <form id="issue-form" novalidate>
+        <div class="field-row">
+          <div class="field">
+            <label for="issue-member">Member <span class="req">*</span></label>
+            <input id="issue-member" list="member-list" autocomplete="off" placeholder="Start typing a name">
+            <datalist id="member-list"></datalist>
+          </div>
+          <div class="field">
+            <label for="issue-book">Book <span class="req">*</span></label>
+            <input id="issue-book" list="book-list" autocomplete="off" placeholder="Start typing a title">
+            <datalist id="book-list"></datalist>
+            <p class="help">Only available books are listed.</p>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="issue-due">Due date <span class="req">*</span></label>
+            <input id="issue-due" type="date">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" id="issue-btn">Issue book</button>
+      </form>
+    </section>
+
+    <div class="tabs" role="tablist" aria-label="Filter transactions">
+      <button type="button" class="tab" role="tab" data-filter="all" aria-selected="true">All</button>
+      <button type="button" class="tab" role="tab" data-filter="borrowed" aria-selected="false">Borrowed</button>
+      <button type="button" class="tab" role="tab" data-filter="overdue" aria-selected="false">Overdue</button>
+      <button type="button" class="tab" role="tab" data-filter="returned" aria-selected="false">Returned</button>
+    </div>
+    <div class="filter-row">
+      <div class="field field-grow">
+        <label for="loan-search">Search transactions</label>
+        <input id="loan-search" type="search" placeholder="Book title or member name" autocomplete="off">
+      </div>
+    </div>
+
+    <div id="loans-state"></div>
+    <div class="table-wrap" id="loans-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due date</th><th>Returned</th><th>Status</th><th id="th-action">Action</th></tr></thead>
+        <tbody id="loans-body"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="loans-pager"></div>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>

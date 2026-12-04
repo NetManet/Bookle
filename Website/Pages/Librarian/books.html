@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Books · Bookle</title>
+  <link rel="stylesheet" href="../../Assets/style.css">
+</head>
+<body data-page="books" class="staff">
+  <header class="app-header" id="app-header"></header>
+
+  <main class="container">
+    <div class="page-head page-head-row">
+      <div>
+        <h1>Books</h1>
+        <p>Add, edit and remove books in the catalog.</p>
+      </div>
+      <button type="button" class="btn btn-primary" id="add-book-btn">Add book</button>
+    </div>
+    <div id="alerts" role="region" aria-label="Messages"></div>
+
+    <div class="filter-row">
+      <div class="field field-grow">
+        <label for="book-search">Search books</label>
+        <input id="book-search" type="search" placeholder="Title, author, publisher or shelf" autocomplete="off">
+      </div>
+      <div class="field">
+        <label for="book-filter-category">Category</label>
+        <select id="book-filter-category"><option value="">All categories</option></select>
+      </div>
+    </div>
+    <p id="books-count" class="muted" aria-live="polite"></p>
+
+    <div id="books-state"></div>
+    <div class="table-wrap" id="books-table" hidden>
+      <table class="table table-stack">
+        <thead><tr><th>Title</th><th>Publisher</th><th>Category</th><th>Shelf</th><th>Status</th><th>Actions</th></tr></thead>
+        <tbody id="books-body"></tbody>
+      </table>
+    </div>
+    <div class="pager" id="books-pager"></div>
+
+    <dialog class="modal modal-wide" id="book-dialog" aria-labelledby="book-dialog-title">
+      <form id="book-form" class="modal-body" novalidate>
+        <h2 id="book-dialog-title">Add book</h2>
+        <div id="dialog-alerts" role="region" aria-label="Messages"></div>
+        <input type="hidden" id="book_id">
+
+        <div class="field">
+          <label for="isbn">ISBN</label>
+          <div class="input-group">
+            <input id="isbn" type="text" inputmode="numeric" placeholder="10 or 13 digits" autocomplete="off">
+            <button type="button" class="btn btn-secondary" id="isbn-lookup-btn">Fill in details</button>
+          </div>
+          <p class="help">Optional. We look up the title, author and publisher for you. The ISBN itself is not saved.</p>
+        </div>
+
+        <div class="field">
+          <label for="title">Title <span class="req">*</span></label>
+          <input id="title" type="text" required>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="author">Author <span class="req">*</span></label>
+            <input id="author" type="text" required>
+          </div>
+          <div class="field">
+            <label for="publisher">Publisher</label>
+            <input id="publisher" type="text">
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="datePublication">Publication date</label>
+            <input id="datePublication" type="date">
+          </div>
+          <div class="field">
+            <label for="category_id">Category <span class="req">*</span></label>
+            <select id="category_id" required><option value="">Choose a category</option></select>
+          </div>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="shelfLoc">Shelf location <span class="req">*</span></label>
+            <input id="shelfLoc" type="text" placeholder="For example A-12" required>
+          </div>
+          <div class="field" id="status-field" hidden>
+            <label for="status">Status</label>
+            <select id="status"><option>Available</option><option>Borrowed</option></select>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="book-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary" id="book-save-btn">Add book</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <script src="../../Assets/Javascript/common.js"></script>
+  <script src="../../Assets/Javascript/librarian.js"></script>
+</body>
+</html>
