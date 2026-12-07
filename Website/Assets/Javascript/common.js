@@ -6,7 +6,7 @@ const SITE_ROOT = (function () {
 })();
 
 
-const DEMO_MODE = true;
+const DEMO_MODE = false;
 const SESSION_MINUTES = 30;
 const KEYS = {
   token: 'bookle_token',
@@ -212,7 +212,7 @@ function getApiBase() {
   if (saved) return saved.replace(/\/+$/, '');
   // Default: an "api" folder next to the Website folder, e.g.
   // http://localhost/Bookle/Website/  ->  http://localhost/Bookle/api/v1
-  return new URL('../api/v1', SITE_ROOT).href.replace(/\/+$/, '');
+  return new URL('../Api/v1', SITE_ROOT).href.replace(/\/+$/, '');
 }
 function setApiBase(url) {
   if (url) store.set(KEYS.apiBase, url.trim()); else store.remove(KEYS.apiBase);

@@ -1,0 +1,18 @@
+# Bookle API - requires mod_rewrite enabled in XAMPP (httpd.conf) and AllowOverride All
+RewriteEngine On
+ 
+# Forward the Authorization: Bearer header to PHP (Apache strips it by default)
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+SetEnvIf Authorization "(.*)" HTTP_AUTHORIZATION=$1
+ 
+# Deny direct browser access to internal folders
+RewriteRule ^(Config|Core|Models|Controllers|Schedule)(/|$) - [F,L]
+ 
+# Send every other request to index.php (clean /api/v1/... paths)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^ index.php [QSA,L]
+ 
+# Never list directories
+Options -Indexes
