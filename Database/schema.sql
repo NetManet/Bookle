@@ -57,3 +57,42 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     KEY idx_logs_time (timestamp),
     CONSTRAINT fk_logs_user FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
+
+--added: since current schema does not create it. So it adds table includes all the columnns referenced by Api/v1/Models/borrow.php--
+
+CREATE TABLE IF NOT EXISTS borrowings (
+    borrowing_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
+    user_id      INT UNSIGNED NOT NULL,
+    book_id      INT UNSIGNED NOT NULL,
+    issued_by    INT UNSIGNED NOT NULL,
+    dateBorrowed DATE NOT NULL,
+    dueDate      DATE NOT NULL,
+    dateReturned DATE NULL,
+    status       ENUM('Borrowed', 'Returned')
+                 NOT NULL DEFAULT 'Borrowed',
+
+    PRIMARY KEY (borrowing_id),
+
+    KEY idx_borrowings_user (user_id),
+    KEY idx_borrowings_book (book_id),
+    KEY idx_borrowings_issued_by (issued_by),
+    KEY idx_borrowings_status (status),
+    KEY idx_borrowings_due_date (dueDate),
+
+    CONSTRAINT fk_borrowings_user
+        FOREIGN KEY (user_id)
+        REFERENCES users (user_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_borrowings_book
+        FOREIGN KEY (book_id)
+        REFERENCES books (book_id)
+        ON DELETE RESTRICT,
+
+    CONSTRAINT fk_borrowings_issuer
+        FOREIGN KEY (issued_by)
+        REFERENCES users (user_id)
+        ON DELETE RESTRICT
+) ENGINE=InnoDB;
+
+
