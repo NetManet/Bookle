@@ -36,10 +36,14 @@ set_exception_handler(function (Throwable $e) {
 // so the API keeps working while they are still being written.
 $files = [
     'Models/user.php', 'Models/book.php', 'Models/borrow.php',
+    'Config/mail.php',
+    'Schedule/notification.php',
     'Controllers/authController.php', 'Controllers/userController.php',
     'Controllers/bookController.php', 'Controllers/borrowController.php',
     'Controllers/analyticController.php',
+    'Controllers/notificationController.php',
 ];
+
 foreach ($files as $file) {
     if (is_file(__DIR__ . '/' . $file)) {
         require_once __DIR__ . '/' . $file;
@@ -88,4 +92,6 @@ addRoute('GET', '/analytics/active-members', 'activeMembers', $librarian);
 addRoute('GET', '/analytics/stats',          'stats',         $librarian);
 addRoute('GET', '/logs',                     'logs',          $admin);
 
+addRoute('GET',  '/borrowings/overdue',           'listOverdue',   $staff);
+addRoute('POST', '/notifications/send-reminders', 'sendReminders', $librarian);
 dispatch();

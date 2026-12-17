@@ -15,3 +15,8 @@ define('REMINDER_DAYS_BEFORE', 1);   // due-date reminder window
 define('TIMEZONE', 'Asia/Manila');
 define('API_BASE', '/api/v1');
  
+//this is for the mail api
+//insert key sent to our gc
+define('BREVO_API_KEY', '');
+define('BREVO_SENDER_EMAIL', 'kyrinefabad@gmail.com');
+define('BREVO_SENDER_NAME', 'Bookle');

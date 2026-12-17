@@ -502,7 +502,24 @@ function initOverduePage() {
     const btn = e.target.closest('[data-return]');
     if (btn) returnBook(btn.dataset.return);
   });
+  $('#send-reminders-btn').addEventListener('click', sendReminders);
   loadOverdue();
+}
+
+async function sendReminders() {
+  const button = $('#send-reminders-btn');
+  setBusy(button, true, 'Sending…');
+  try {
+    const res = await apiRequest('/notifications/send-reminders', { method: 'POST' });
+    showMessage(
+      'Sent ' + res.sent + ' of ' + res.total + ' reminder email(s).' + (res.failed ? ' ' + res.failed + ' failed.' : ''),
+      'success'
+    );
+  } catch (err) {
+    showMessage(err.message, 'error');
+  } finally {
+    setBusy(button, false);
+  }
 }
 
 /* DASHBOARD */

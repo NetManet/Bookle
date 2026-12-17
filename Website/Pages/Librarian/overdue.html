@@ -13,6 +13,8 @@
     <div class="page-head">
       <h1>Overdue books</h1>
       <p>Loans past their due date, longest overdue first. <span id="overdue-count"></span></p>
+
+      <button type="button" class="btn btn-primary" id="send-reminders-btn">Send Reminders</button>
     </div>
     <div id="alerts" role="region" aria-label="Messages"></div>
     <div id="overdue-state"></div>
@@ -21,6 +23,7 @@
         <thead><tr><th>Book</th><th>Member</th><th>Borrowed</th><th>Due date</th><th>Returned</th><th>Status</th><th>Action</th></tr></thead>
         <tbody id="overdue-body"></tbody>
       </table>
+      
     </div>
   </main>
 

@@ -64,10 +64,15 @@ function issueBook(array $params = []): void {
     }
 
     $me = getCurrentUser();
+    
     $result = Borrow::issue($userId, $bookId, (int) $me['user_id'], $due);
     borrowFailure($result);
     User::logActivity((int) $me['user_id'], 'BOOK_ISSUED');
-    jsonResponse(Borrow::getById($result['id']), 201);
+
+    $loan = Borrow::getById($result['id']);
+    notifyBookIssued($loan);
+
+    jsonResponse($loan, 201);
 }
 
 /** PATCH /borrowings/{id}/return (Librarian): the book goes back on the shelf. */
