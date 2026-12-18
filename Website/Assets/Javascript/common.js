@@ -202,9 +202,7 @@ class ApiError extends Error {
 
 function getApiBase() {
   const saved = store.get(KEYS.apiBase);
-  if (saved) return saved.replace(/\/+$/, '');
-  // Default: an "api" folder next to the Website folder, e.g.
-  // http://localhost/Bookle/Website/  ->  http://localhost/Bookle/api/v1
+  if (saved) return saved.replace(/\/+$/, '');s
   return new URL('../Api/v1', SITE_ROOT).href.replace(/\/+$/, '');
 }
 function setApiBase(url) {
@@ -648,7 +646,7 @@ function renderPager(container, total, page, size, onChange) {
   $$('button', el).forEach((b) => b.addEventListener('click', () => onChange(Number(b.dataset.go))));
 }
 
-/* Categories (the genre list)  */
+/* Categories */
 let categoriesCache = null;
 async function loadCategories(force) {
   if (categoriesCache && !force) return categoriesCache;

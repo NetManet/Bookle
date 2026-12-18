@@ -1,8 +1,4 @@
 <?php
-/**
- * Bookle - standard JSON responses and request helpers.
- * Needs: nothing.
- */
  
 function jsonResponse($data, int $status = 200): void {
     http_response_code($status);
@@ -17,8 +13,6 @@ function jsonResponse($data, int $status = 200): void {
 function errorResponse(string $code, string $message, int $status = 400): void {
     jsonResponse(['error' => ['code' => $code, 'message' => $message]], $status);
 }
- 
-/* ----- Request helpers used by the controllers ----- */
  
 /** Read the JSON request body as an array ([] when empty). */
 function getJsonBody(): array {

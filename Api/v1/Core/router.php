@@ -1,15 +1,5 @@
 <?php
-/**
- * Bookle - route table and dispatcher.
- * Needs: config.php (API_BASE), response.php, auth.php.
- *
- * addRoute($method, $path, $handler, $roles):
- *   $roles = null        -> public (register, login)
- *   $roles = []          -> any logged-in user
- *   $roles = ['Admin']   -> only those roles
- * Handlers are called as handler(array $params) with the {id} etc. from the path.
- */
- 
+
 $GLOBALS['BOOKLE_ROUTES'] = [];
  
 function addRoute(string $method, string $path, $handler, ?array $roles = null): void {

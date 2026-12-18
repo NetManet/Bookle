@@ -1,8 +1,4 @@
 <?php
-/**
- * Bookle API entry point.
- * Loads everything, registers every route from the SRS endpoint table, then dispatches.
- */
 
 ini_set('display_errors', '0');
 error_reporting(E_ALL);
@@ -15,7 +11,6 @@ require_once __DIR__ . '/Config/database.php';
 require_once __DIR__ . '/Core/auth.php';
 require_once __DIR__ . '/Core/router.php';
 
-// JSON + CORS headers (the JWT is sent in a header, not a cookie, so "*" is safe)
 header('Content-Type: application/json; charset=utf-8');
 header('Access-Control-Allow-Origin: *');
 header('Access-Control-Allow-Headers: Content-Type, Authorization');
@@ -26,14 +21,11 @@ if (($_SERVER['REQUEST_METHOD'] ?? '') === 'OPTIONS') {
     exit;
 }
 
-// Any uncaught error becomes a clean 500 JSON response.
 set_exception_handler(function (Throwable $e) {
     error_log('Bookle uncaught: ' . $e->getMessage() . ' in ' . $e->getFile() . ':' . $e->getLine());
     errorResponse('SERVER_ERROR', 'Something went wrong on the server.', 500);
 });
 
-// Models and controllers. Files owned by other members are loaded only if they exist,
-// so the API keeps working while they are still being written.
 $files = [
     'Models/user.php', 'Models/book.php', 'Models/borrow.php',
     'Config/mail.php',
@@ -50,7 +42,7 @@ foreach ($files as $file) {
     }
 }
 
-$any       = [];                               // any logged-in user
+$any       = [];
 $staff     = ['Librarian', 'Admin'];
 $librarian = ['Librarian'];
 $admin     = ['Admin'];
@@ -65,7 +57,7 @@ addRoute('GET',    '/members',      'listMembers',  $staff);
 addRoute('PUT',    '/members/{id}', 'updateMember', $librarian);
 addRoute('DELETE', '/members/{id}', 'deleteMember', $staff);
 
-/* Users (Admin) */
+/* Users */
 addRoute('GET',   '/users',      'listUsers',  $admin);
 addRoute('POST',  '/users',      'createUser', $admin);
 addRoute('PATCH', '/users/{id}', 'patchUser',  $admin);
@@ -80,13 +72,13 @@ addRoute('POST',   '/books',        'createBook',     $librarian);
 addRoute('PUT',    '/books/{id}',   'updateBook',     $librarian);
 addRoute('DELETE', '/books/{id}',   'deleteBook',     $librarian);
 
-/* Borrowings (Member 3) */
+/* Borrowings */
 addRoute('GET',   '/borrowings',               'listAll',    $staff);
 addRoute('GET',   '/borrowings/me',            'listMine',   ['Member']);
 addRoute('POST',  '/borrowings',               'issueBook',  $librarian);
 addRoute('PATCH', '/borrowings/{id}/return',   'returnBook', $librarian);
 
-/* Analytics and logs (Member 5) */
+/* Analytics and logs */
 addRoute('GET', '/analytics/most-borrowed',  'mostBorrowed',  $librarian);
 addRoute('GET', '/analytics/active-members', 'activeMembers', $librarian);
 addRoute('GET', '/analytics/stats',          'stats',         $librarian);

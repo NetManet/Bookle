@@ -1,11 +1,5 @@
 <?php
-/**
- * Bookle - borrowings database operations.
- * Needs: database.php (getDB), Models/book.php (Book::setStatus).
- *
- * Every read returns the book title and the member's name/email too, so the website
- * does not need extra requests to show a readable table.
- */
+
 class Borrow {
     const STATUSES = ['Borrowed', 'Returned'];
 
@@ -40,11 +34,6 @@ class Borrow {
         return (int) $st->fetchColumn();
     }
 
-    /**
-     * Issue a book inside ONE transaction (NFR-07): the book row is locked, checked,
-     * the loan is saved and the book is marked Borrowed together or not at all.
-     * Returns ['id' => new borrowing_id] or ['error' => [code, message, http status]].
-     */
     public static function issue(int $userId, int $bookId, int $issuedBy, string $dueDate): array {
         return withTransaction(function (PDO $db) use ($userId, $bookId, $issuedBy, $dueDate) {
             $st = $db->prepare('SELECT status FROM books WHERE book_id = ? FOR UPDATE');
@@ -77,7 +66,6 @@ class Borrow {
 
     /**
      * Mark a loan as returned and put the book back on the shelf, in one transaction.
-     * Returns ['ok' => true] or ['error' => [code, message, http status]].
      */
     public static function giveBack(int $id): array {
         return withTransaction(function (PDO $db) use ($id) {

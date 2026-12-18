@@ -18,7 +18,7 @@ function getOverdueLoans(): array {
         return $r['status'] === 'Borrowed' && $r['dueDate'] < $today;
     });
     usort($rows, function ($a, $b) {
-        return strcmp($a['dueDate'], $b['dueDate']); // oldest due date first
+        return strcmp($a['dueDate'], $b['dueDate']); 
     });
     return array_values($rows);
 }

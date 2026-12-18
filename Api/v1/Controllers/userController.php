@@ -1,11 +1,6 @@
 <?php
-/**
- * Bookle - member and account management (FR-05 to FR-08).
- * Needs: Models/user.php, Core/auth.php (getCurrentUser), Core/response.php.
- * Role rules are set in index.php when the routes are registered.
- */
  
-/** Shared name + email check. Returns [fName, email] or sends a 400. */
+/** Shared name + email check. Returns [fName, email]. */
 function validateNameAndEmail(array $in): array {
     $fName = inputString($in, 'fName');
     $email = inputString($in, 'email');
@@ -32,7 +27,7 @@ function validateNewPassword(array $in): string {
     }
     return $pass;
 }
- 
+
 /* ----- Members ----- */
  
 /** GET /members (Librarian, Admin) */
@@ -112,11 +107,6 @@ function createUser(array $params = []): void {
     jsonResponse(User::toPublic(User::findById($id)), 201);
 }
  
-/**
- * PATCH /users/{id} (Admin)
- * Body: {"action":"change_role","role":"..."} | {"action":"reset","password":"..."}
- *       | {"action":"deactivate"} | {"action":"activate"}
- */
 function patchUser(array $params = []): void {
     $id = routeId($params);
     $target = User::findById($id);

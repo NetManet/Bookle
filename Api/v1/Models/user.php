@@ -1,11 +1,5 @@
 <?php
-/**
- * Bookle - users and activity_logs database operations.
- * Needs: database.php (getDB).
- *
- * Written as a class with static methods so create(), findById() etc. do not
- * clash with the same names in book.php and borrow.php.
- */
+
 class User {
     const ROLES = ['Member', 'Librarian', 'Admin'];
  
@@ -45,7 +39,7 @@ class User {
         return (bool) $st->fetchColumn();
     }
  
-    /** Create an account (bcrypt hash, NFR-03). Returns the new user_id. */
+    /** Create an account. Returns the new user_id. */
     public static function create(string $fName, string $email, string $password, string $role = 'Member'): int {
         $st = getDB()->prepare('INSERT INTO users (fName, email, password, role, status) VALUES (?, ?, ?, ?, ?)');
         $st->execute([$fName, $email, password_hash($password, PASSWORD_BCRYPT), $role, 'Active']);
@@ -74,7 +68,7 @@ class User {
         $st->execute([$fName, $email, $id]);
     }
  
-    /** Throws PDOException (SQLSTATE 23000) when other tables still reference the member. */
+    /** Throws PDOException when other tables still reference the member. */
     public static function deleteMember(int $id): void {
         $st = getDB()->prepare("DELETE FROM users WHERE user_id = ? AND role = 'Member'");
         $st->execute([$id]);

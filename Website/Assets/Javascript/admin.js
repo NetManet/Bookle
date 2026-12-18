@@ -136,7 +136,7 @@ function initAccountPage() {
   loadUsers();
 }
 
-/* ACTIVITY LOG (activity.html) */
+/* ACTIVITY LOG */
 let allLogs = [];
 let logPage = 1;
 
