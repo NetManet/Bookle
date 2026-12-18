@@ -117,7 +117,12 @@ body.staff .container { max-width: 1240px; }
 .brand:hover { color: #fff; }
 /* .logo { height: 34px; width: auto; flex: none; padding: 3px 7px; background: #fff; border-radius: 8px; }
 .auth-mobile-brand .logo { padding: 0; background: none; } */
-.logo { width: 30px; height: 30px; flex: none; }
+.logo {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  transform: translateY(5px);
+}
 
 .nav-toggle {
   display: inline-flex; flex-direction: column; justify-content: center; gap: 5px;

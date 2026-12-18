@@ -45,14 +45,7 @@ const NAV = {
     { key: 'setting', label: 'Settings', href: 'Pages/Admin/setting.html' },
   ],
 };
-// const LOGO_IMG = '<img class="logo" src="' + SITE_ROOT + 'Assets/BOOKLE.png" alt="">';
-
-
-const LOGO_SVG =
-  '<svg class="logo" viewBox="0 0 32 32" aria-hidden="true">' +
-  '<rect x="3" y="7" width="9" height="19" rx="1.5" fill="#f3e4c6"/>' +
-  '<rect x="13.5" y="4" width="9" height="22" rx="1.5" fill="#d3d4c3"/>' +
-  '<path d="M24 4h5v17l-2.5-2.2L24 21z" fill="#8b5e3c"/></svg>';
+const LOGO_IMG = '<img class="logo" src="' + SITE_ROOT + 'Assets/image/logo.png" alt="">';
 
 const $ = (selector, root) => (root || document).querySelector(selector);
 const $$ = (selector, root) => Array.from((root || document).querySelectorAll(selector));
@@ -687,7 +680,7 @@ function renderHeader(user) {
   const items = NAV[user.role] || [];
   host.innerHTML =
     '<div class="header-inner">' +
-      '<a class="brand" href="' + SITE_ROOT + (ROLE_HOME[user.role] || 'index.html') + '">' + LOGO_SVG + '<span>Bookle</span></a>' +
+      '<a class="brand" href="' + SITE_ROOT + (ROLE_HOME[user.role] || 'index.html') + '">' + LOGO_IMG + '<span>Bookle</span></a>' +
       '<button type="button" class="nav-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>' +
       '<nav id="main-nav" class="nav" aria-label="Main menu">' +
         items.map((i) => '<a class="nav-link' + (i.key === page ? ' active' : '') + '" href="' + SITE_ROOT + i.href + '"' + (i.key === page ? ' aria-current="page"' : '') + '>' + escapeHtml(i.label) + '</a>').join('') +

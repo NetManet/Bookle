@@ -5,8 +5,8 @@
    ON DELETE RESTRICT: the API then answers 409 IN_USE when a member or a book that
    has borrowing records is deleted.
 */
-
-CREATE DATABASE IF NOT EXISTS bookle CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+DROP DATABASE IF EXISTS bookle;
+CREATE DATABASE bookle CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
 USE bookle;
 
 CREATE TABLE IF NOT EXISTS users (
@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     CONSTRAINT fk_logs_user FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
---added: since current schema does not create it. So it adds table includes all the columnns referenced by Api/v1/Models/borrow.php--
+-- added: since current schema does not create it. So it adds table includes all the columnns referenced by Api/v1/Models/borrow.php--
 
 CREATE TABLE IF NOT EXISTS borrowings (
     borrowing_id INT UNSIGNED NOT NULL AUTO_INCREMENT,
