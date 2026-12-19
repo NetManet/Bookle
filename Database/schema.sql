@@ -58,7 +58,7 @@ CREATE TABLE IF NOT EXISTS activity_logs (
     CONSTRAINT fk_logs_user FOREIGN KEY (user_id) REFERENCES users (user_id) ON DELETE SET NULL
 ) ENGINE=InnoDB;
 
--- added: since current schema does not create it. So it adds table includes all the columnns referenced by Api/v1/Models/borrow.php--
+-- Added borrowings table used by borrow.php --
 
 CREATE TABLE IF NOT EXISTS borrowings (
     borrowing_id INT UNSIGNED NOT NULL AUTO_INCREMENT,

@@ -170,7 +170,6 @@ function requireRole(roles) {
   return user;
 }
 
-// Logs the user out of every tab after 30 idle minutes
 function watchInactivity() {
   let lastTouch = 0;
   ['click', 'keydown', 'touchstart', 'scroll'].forEach((name) => {

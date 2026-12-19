@@ -16,7 +16,6 @@ function getDB(): PDO {
         return $pdo;
     }
     try {
-        // Make MySQL timestamps use the same timezone as PHP.
         $offset = (new DateTime('now', new DateTimeZone(TIMEZONE)))->format('P');
         $pdo = new PDO(
             'mysql:host=' . DB_HOST . ';port=' . DB_PORT . ';dbname=' . DB_NAME . ';charset=utf8mb4',

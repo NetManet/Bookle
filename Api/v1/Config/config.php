@@ -1,9 +1,4 @@
 <?php
-/**
- * Bookle - system constants only (no functions).
- * Database connection settings live in database.php.
- */
- 
 // CHANGE THIS before deploying: use a long random string.
 define('JWT_SECRET', 'change-this-to-a-long-random-string-before-deploying');
 define('JWT_EXPIRY', 1800);          // 30 minutes (NFR-05)

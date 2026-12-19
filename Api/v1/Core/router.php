@@ -44,7 +44,6 @@ function dispatch(): void {
         errorResponse('NOT_FOUND', 'Route not found.', 404);
     }
  
-    // Fixed paths (/books/search) are tried before /books/{id}.
     $routes = $GLOBALS['BOOKLE_ROUTES'];
     $ordered = array_merge(
         array_filter($routes, function ($r) { return !$r['dynamic']; }),

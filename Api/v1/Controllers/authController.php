@@ -58,7 +58,6 @@ function login(array $params = []): void {
     }
  
     $user = User::findByEmail($email);
-    // Always run one hash check so a wrong email takes as long as a wrong password.
     $hash = $user ? $user['password'] : '$2y$10$EK2PeUkQF2ehkGw4zeegZuxKyUMe4IT5/vVJgbPBxaBr658yoF23i';
     $ok = password_verify($pass, $hash);
  

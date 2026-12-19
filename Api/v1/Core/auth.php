@@ -69,9 +69,10 @@ function getBearerToken(): ?string {
     }
     return null;
 }
+
  
 /**
- * Verify the Bearer token and make sure the account still exists and is Active.
+ * Verify the Bearer token (account still exists or Active).
  * Sends 401 when anything is wrong (NFR-05). Returns the current user (no password).
  */
 function authenticate(): array {
@@ -99,7 +100,6 @@ function requireRole(array $roles): void {
     }
 }
  
-/** The verified user: user_id, fName, email, role, status, dateRegister. */
 function getCurrentUser(): array {
     if (!isset($GLOBALS['CURRENT_USER'])) {
         authenticate();
